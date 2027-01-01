@@ -10,7 +10,7 @@
  */
 class ParsedownCheckbox extends ParsedownExtra
 {
-    const VERSION = '0.2.0';
+    const VERSION = '0.2.1';
 
     public function __construct()
     {

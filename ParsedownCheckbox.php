@@ -60,9 +60,30 @@ class ParsedownCheckbox extends ParsedownExtra
 
     protected function blockCheckboxComplete(array $block)
     {
+        $attributes = ['type' => 'checkbox'];
+
+        if ($block['handler'] === 'checkboxChecked') {
+            $attributes['checked'] = 'checked';
+        }
+
+        $attributes['disabled'] = 'disabled';
+
         $block['element'] = [
-            'rawHtml' => $this->{$block['handler']}($block['text']),
-            'allowRawHtmlInSafeMode' => true,
+            'elements' => [
+                [
+                    'name' => 'input',
+                    'attributes' => $attributes,
+                    'autobreak' => false,
+                ],
+                [
+                    'handler' => [
+                        'function' => 'lineElements',
+                        'argument' => ' ' . $block['text'],
+                        'destination' => 'elements',
+                    ],
+                    'autobreak' => false,
+                ],
+            ],
         ];
 
         return $block;

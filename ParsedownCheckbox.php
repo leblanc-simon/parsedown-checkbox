@@ -25,14 +25,14 @@ class ParsedownCheckbox extends ParsedownExtra
         $begin_line = substr($text, 0, 4);
         if ('[ ] ' === $begin_line) {
             return [
-                'handler' => 'checkboxUnchecked',
+                'checked' => false,
                 'text' => substr(trim($text), 4),
             ];
         }
 
         if ('[x] ' === $begin_line) {
             return [
-                'handler' => 'checkboxChecked',
+                'checked' => true,
                 'text' => substr(trim($text), 4),
             ];
         }
@@ -62,7 +62,7 @@ class ParsedownCheckbox extends ParsedownExtra
     {
         $attributes = ['type' => 'checkbox'];
 
-        if ($block['handler'] === 'checkboxChecked') {
+        if ($block['checked']) {
             $attributes['checked'] = 'checked';
         }
 
@@ -87,48 +87,5 @@ class ParsedownCheckbox extends ParsedownExtra
         ];
 
         return $block;
-    }
-
-    protected function checkboxUnchecked($text)
-    {
-        if ($this->markupEscaped || $this->safeMode) {
-            $text = self::escape($text);
-        }
-
-        return '<input type="checkbox" disabled /> ' . $this->format($text);
-    }
-
-    protected function checkboxChecked($text)
-    {
-        if ($this->markupEscaped || $this->safeMode) {
-            $text = self::escape($text);
-        }
-
-        return '<input type="checkbox" checked disabled /> ' . $this->format($text);
-    }
-
-    /**
-     * Formats the checkbox label without double escaping.
-     * @param string $text the string to format
-     * @return string the formatted text
-     */
-    protected function format($text)
-    {
-        // backup settings
-        $markup_escaped = $this->markupEscaped;
-        $safe_mode = $this->safeMode;
-
-        // disable rules to prevent double escaping.
-        $this->setMarkupEscaped(false);
-        $this->setSafeMode(false);
-
-        // format line
-        $text = $this->line($text);
-
-        // reset old values
-        $this->setMarkupEscaped($markup_escaped);
-        $this->setSafeMode($safe_mode);
-
-        return $text;
     }
 }
